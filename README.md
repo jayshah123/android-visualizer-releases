@@ -11,7 +11,7 @@ A local-first desktop workbench for Android engineers combining **Dumpsys Viz**,
 ## Install on macOS via Homebrew Cask
 
 ```bash
-brew install --cask --no-quarantine jayshah123/tap/adb-dumpsys-visualizer
+brew install --cask jayshah123/tap/adb-dumpsys-visualizer
 ```
 
 Upgrade / uninstall:
