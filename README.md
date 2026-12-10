@@ -3,7 +3,7 @@
 A local-first desktop workbench for Android engineers combining **Dumpsys Viz**, **AVD Manager**, **App Inspection (Disk & Inline SQLite Browser)**, **Performance (Perfetto & WebView)**, **Logs (Logcat & Verbose Tags)**, and **Network Control (USB Proxy, Ports & Tunnels, Android 14–16 CA Certs, Private DNS & Emulator QoS)** in one fast native desktop app.
 
 <p align="center">
-  <img src="media/demo.gif" alt="Android Visualizer walkthrough — Processes, Column Filters, AOSP Glossary, Window 2D, Services, JobScheduler, and Dark Mode Entity Graph" width="100%" />
+  <img src="media/demo.gif" alt="Android Visualizer 6-workspace walkthrough — Window 2D, Processes, WorkManager, Dark Mode Entity Graph, AOSP Glossary, AVD Manager, Inline SQLite Browser, Perfetto Control, Logs, and Network Control" width="100%" />
 </p>
 
 ---
@@ -29,6 +29,15 @@ brew uninstall --cask adb-dumpsys-visualizer
 
 ## Feature Walkthroughs & Previews
 
+### Network & Proxy Control (`Network`)
+Redesigned around a live **5-card KPI status strip**, **1-click Common Workflows** recipes, and a crystal-clear visual distinction between **`adb reverse` (Android Device → Host Computer)** and **`adb forward` (Host Computer → Android Device)** — plus guided 2-step **USB Proxy + Android 14–16 Conscrypt APEX CA Trust**, **Private DNS (DoT)** presets, on-device **Ping**, **Emulator 3G/2G/EDGE Throttling**, and a 1-click **`Reset All Network State`** guardrail.
+
+<p align="center">
+  <img src="media/network-control.gif" alt="Network & Proxy Control walkthrough — Live KPI strip, Common Workflows, Reverse vs Forward tunnels, Custom Tunnel Builder, USB Proxy + Conscrypt System CA, Private DNS + Ping, Emulator QoS, and 1-click Reset All" width="100%" />
+</p>
+
+![Network & Proxy Control Ports & Tunnels showing active Reverse (Device to Host) and Forward (Host to Device) route flow chips](media/network-control.png)
+
 ### Inline SQLite Browser & SQL Operations (`App Inspection → SQLite DB`)
 Discovers SQLite databases across `databases/`, `no_backup/` (e.g. `androidx.work.workdb`), `files/`, and `app_webview/` — or opens any emulator disk path (`/sdcard/...`, `/data/...`) directly. Includes WAL folding, paginated/sortable/filterable **Data** grid, **Cell Inspector** (JSON pretty-print, Unix epoch timestamp decoder, Hex), **Foreign Key `↗`** click-to-jump + `← Back`, **Structure** DDL, multi-statement **SQL Console**, explicit **Refresh / Pull Fresh** controls, and opt-in **Write Mode** with staged edits, SQL preview, live PID `Force-Stop` guard, and 1-click **Rollback**.
 
@@ -38,9 +47,10 @@ Discovers SQLite databases across `databases/`, `no_backup/` (e.g. `androidx.wor
 
 ![Inline SQLite browser showing schema rail, Data grid, and JSON Cell Inspector](media/app-storage-sqlite.png)
 
-### Per-App Sandbox Disk Explorer & 1-Click App Trace Import
-Inspect `/data/user/<user_id>/<package>` on stock `user` builds via `run-as` (no app SDK needed; `adb root` fallback on `userdebug`), preview XML/JSON/text/SQLite files, and open app-saved `.pftrace` files directly in Perfetto.
+### AVD Manager & Per-App Sandbox Disk Explorer
+Manage Android Virtual Devices (quick/cold/wipe/headless/GPU launch, hardware `config.ini` editor, create/delete) and inspect `/data/user/<user_id>/<package>` on stock `user` builds via `run-as` with XML/JSON/text preview and 1-click Perfetto trace import.
 
+![AVD Manager workspace with emulator lifecycle controls and hardware profile summary](media/avd-manager.png)
 ![Per-App Disk Explorer showing storage breakdown, JSON preview, and 1-click Perfetto import](media/app-storage-disk.png)
 
 ### WorkManager & JobScheduler Testing + BG Favorability (`QuotaController`)
